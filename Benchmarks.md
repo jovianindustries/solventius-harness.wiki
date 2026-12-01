@@ -11,10 +11,20 @@ both on the same model.
 | Score | **62.9 %** (95 % range 53.9–71.7 %) | **62.9 %** (95 % range 53.9–71.7 %) |
 | Tasks where it did better | 18 | 19 |
 | Trials that hit the task time limit | 13 | 32 |
+| Agent time, all 445 trials | **24.5 h** (mean 198 s) | 41.2 h (mean 333 s) |
+| Median time per trial | **70 s** | 95 s |
+| Faster on (median time per task) | **66 of 89 tasks** | 23 of 89 tasks |
+| Tokens in / out | **195M / 4.0M** | 343M / 8.0M |
 | Model cost (list prices) | **$4.75** ($0.011 per trial) | $8.42 ($0.019 per trial) |
 
-**Result:** the same score at about 56 % of the model cost. The difference is +0.0 points (95 % range −5.4 to +5.2),
-so neither harness is better on this run.
+**Result:** the same score in 41 % less agent time, with about half the tokens, at about 56 % of the model cost. The
+score difference is +0.0 points (95 % range −5.4 to +5.2), so neither harness solves more tasks on this run.
+Agent time is measured from Harbor's `agent_execution` start and end in each trial's `result.json`.
+
+**Why Harbor Hub shows 0.65 (solv) and 0.67 (terminus-2):** the hub averages only the trials without an error, so it
+leaves out the trials that hit the time limit (solv 13, terminus-2 32). Terminal-Bench counts a time limit as a fail;
+with that rule both score 0.629. The hub's cost for terminus-2 ($8.69) is Harbor's own figure; solv reports no cost to
+Harbor, so the table uses one formula (LiteLLM list prices on the token counts) for both.
 
 All trials are public on Harbor Hub, so anyone can check them:
 [solv](https://hub.harborframework.com/jobs/1df9e296-2ea8-4949-b030-90b059958e38) ·
