@@ -21,10 +21,11 @@ The setup writes this. A default `settings.json` lists Gemini, Claude and OpenAI
 | `api_key_env` | The **name** of the environment variable with the key. Never the key itself. |
 | `key_command` | A command that prints the key (password manager, e.g. `op read op://Private/gemini/credential`). Runs once per session, within 15 s. |
 | `compact_at` | Compact at this prompt size (tokens). Default: 95 % of the usable context. Caps the cost per request on cloud models. |
+| `cost_page` | The billing page `/cost` shows and opens. Filled in for Gemini, Claude and OpenAI when missing; your own value is kept (e.g. the AWS billing page on a Bedrock backend); `""` = none. |
 
 - Each server gets 5 s to answer at start; all their models show in `/model`.
 - `user_models` overrides `context_size`, `max_tokens`, `compact_at`, `vision`, `parallel_tool_calls` or `stream` per model, or adds an unlisted one: `"user_models": [{ "id": "qwen3:8b", "context_size": 32768 }]`.
-- An unlisted model on a server without a model list needs an `endpoint`. When that is the `endpoint` of a backend (a trailing `/` or `/v1` does not matter), the model uses that backend's API key and type. Example, Amazon Bedrock's `bedrock-runtime` endpoint: a backend `{ "id": "bedrock-runtime", "endpoint": "https://bedrock-runtime.eu-north-1.amazonaws.com/openai/v1", "type": "generic", "api_key_env": "AWS_BEARER_TOKEN_BEDROCK" }` and a model `{ "id": "global.amazon.ergo-1.0", "endpoint": "https://bedrock-runtime.eu-north-1.amazonaws.com/openai/v1", "context_size": 1000000 }`.
+- An unlisted model on a server without a model list needs an `endpoint`. When that is the `endpoint` of a backend (a trailing `/` or `/v1` does not matter), the model uses that backend's API key and type. Example, Amazon Bedrock's `bedrock-runtime` endpoint: a backend `{ "id": "bedrock-runtime", "endpoint": "https://bedrock-runtime.eu-north-1.amazonaws.com/openai/v1", "type": "generic", "api_key_env": "AWS_BEARER_TOKEN_BEDROCK" }` and a model `{ "id": "global.amazon.ergo-1.0", "endpoint": "https://bedrock-runtime.eu-north-1.amazonaws.com/openai/v1", "context_size": 1000000 }`. Such a backend gives no "lists no models" warning for HTTP 404; other errors (a bad key) still warn.
 - A large `max_tokens` is fine: solv lowers it per request so the answer fits (at most 1/8 of the context is kept free).
 - HTTP 429 / 503: up to 3 retries, **Esc** stops the wait. A daily quota or a wait over 60 s gives a message at once.
 
