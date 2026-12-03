@@ -21,6 +21,7 @@ The setup writes this. A default `settings.json` lists Gemini, Claude and OpenAI
 | `api_key_env` | The **name** of the environment variable with the key. Never the key itself. |
 | `key_command` | A command that prints the key (password manager, e.g. `op read op://Private/gemini/credential`). Runs once per session, within 15 s. |
 | `compact_at` | Compact at this prompt size (tokens). Default: 95 % of the usable context. Caps the cost per request on cloud models. |
+| `context_size` | For this backend's models whose server reports no context size (Amazon Bedrock). A model's `user_models` value and the server's value win. Nothing known: 262144, or 1000000 when `compact_at` is above 262144. |
 | `cost_page` | The billing page `/cost` shows and opens. Filled in for Gemini, Claude and OpenAI when missing; your own value is kept (e.g. the AWS billing page on a Bedrock backend); `""` = none. |
 
 - Each server gets 5 s to answer at start; all their models show in `/model`.
