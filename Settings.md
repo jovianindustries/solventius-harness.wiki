@@ -18,7 +18,7 @@ All inside `user_settings`.
 | `cleanup_period_days` | Delete sessions and logs unused this long. `0` = keep. | `30` |
 | `save_sessions` | Save conversations for `/resume`. `false` = nothing on disk; `/restart` starts empty. | `true` |
 | `private` | For NDA files: web and MCP tools always ask ("always" not remembered), nothing saved or logged (typed prompts included), shell output deleted at exit. | `false` |
-| `defer_tools_above` | Above this many MCP tools, send names only; the model loads what it needs. `0` = always in full. | `10` |
+| `defer_tools_above` | Above this many MCP tools, send names only; the model loads what it needs. `0` = always in full. Also per backend and per model (the model's value wins). | `10` |
 | `sub_agents` | `false` = no sub-agents. `/sub-agents on\|off`. | `true` |
 | `mcp_servers` | MCP servers; written by `/mcp add` or the web UI. See [MCP servers](MCP-servers). | `{}` |
 | `image_model` | Model for `generate_image`. Empty = found by itself, `off` = no image tool. | `""` |
